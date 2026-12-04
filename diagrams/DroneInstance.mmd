@@ -1,7 +1,7 @@
 flowchart LR
-    classDef partClass fill:#1a1a2e,stroke:#00adb5,stroke-width:2px,color:#eeeeee;
-    classDef stateClass fill:#2d142c,stroke:#ff4b5c,stroke-width:2px,color:#eeeeee;
-    classDef startClass fill:#222,stroke:#888,color:#eeeeee;
+    classDef partClass fill:#ECECFF,stroke:#9370DB,stroke-width:1px,color:#333333;
+    classDef stateClass fill:#ECECFF,stroke:#9370DB,stroke-width:1px,color:#333333;
+    classDef startClass fill:#333333,stroke:#333333,color:#333333;
 
     subgraph DroneInstance ["drone : Drone (instance)"]
         direction LR
@@ -60,3 +60,9 @@ flowchart LR
     end
 
     telemetry -.->|radio link| Ground_Station(["Handheld controller"])
+
+    style DroneInstance fill:#FFFFFF,stroke:#9370DB,color:#333333
+    style Parts fill:#F7F7FF,stroke:#9370DB,color:#333333
+    style FlightMode fill:#F7F7FF,stroke:#9370DB,color:#333333
+    style Ground_Station fill:#ECECFF,stroke:#9370DB,color:#333333
+    linkStyle default stroke:#333333,color:#333333
