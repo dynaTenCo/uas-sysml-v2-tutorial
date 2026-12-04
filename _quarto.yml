@@ -1,0 +1,18 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Surveillance Drone MBSE Tutorial"
+  navbar:
+    left:
+      - index.qmd
+      - docs/01-learning-path.qmd
+      - docs/02-architecture.qmd
+      - docs/03-behavior.qmd
+      - docs/04-exercises.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true

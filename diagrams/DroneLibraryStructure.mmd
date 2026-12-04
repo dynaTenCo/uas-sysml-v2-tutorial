@@ -1,0 +1,66 @@
+classDiagram
+    direction TB
+
+    class SurveillanceDroneSystem {
+        <<part def>>
+        Top-level UAS
+    }
+    class Drone {
+        <<part def>>
+        Complete drone assembly
+    }
+    class HandheldController {
+        <<part def>>
+        Pilot control unit
+    }
+    class BatterySystem {
+        <<part def>>
+    }
+    class PropulsionSystem {
+        <<part def>>
+        Four brushless motors
+    }
+    class SensorSuite {
+        <<part def>>
+    }
+    class Airframe {
+        <<part def>>
+    }
+    class NavigationModule {
+        <<part def>>
+        GPS, barometer, magnetometer
+    }
+    class TelemetryModule {
+        <<part def>>
+        Telemetry radio
+    }
+    class FlightController {
+        <<part def>>
+    }
+    class JoystickUnit {
+        <<part def>>
+    }
+    class DisplayUnit {
+        <<part def>>
+    }
+
+    SurveillanceDroneSystem *-- "1" Drone : drone
+    SurveillanceDroneSystem *-- "1" HandheldController : controller
+
+    Drone *-- "1" BatterySystem : battery
+    Drone *-- "1" PropulsionSystem : motors
+    Drone *-- "1" SensorSuite : sensors
+    Drone *-- "1" Airframe : airframe
+    Drone *-- "1" NavigationModule : navigation
+    Drone *-- "1" TelemetryModule : telemetry
+    Drone *-- "1" FlightController : controller
+
+    HandheldController *-- "1" JoystickUnit : joysticks
+    HandheldController *-- "1" DisplayUnit : display
+
+    NavigationModule ..> FlightController : nav data
+    SensorSuite ..> FlightController : sensor data
+    BatterySystem ..> FlightController : battery status
+    FlightController ..> PropulsionSystem : motor commands
+    FlightController ..> TelemetryModule : telemetry
+    HandheldController ..> TelemetryModule : radio link

@@ -1,0 +1,23 @@
+---
+title: "Learning path"
+---
+
+Read the SysML files in `model/` in this order. Each one builds on the last. Open them in VS Code with the SysIDE extension.
+
+1. **`DroneLibrary.sysml`**: reusable definitions. Start with `Drone`, `BatterySystem`, and the ports. Notice that:
+   - Input ports are conjugated (`~NavOutputPort`), so a connection joins an output to an input.
+   - Signals are `item def`s, not attributes.
+   - `FlightMode` is the state machine, with battery thresholds at 20%, 15%, and 10%.
+   - Roll-up attributes (for example `flightTime_min`) are computed from the parts.
+2. **`DroneArchitecture.sysml`**: the instance `uas`, plus functions allocated to parts.
+3. **`DroneUseCases.sysml`**: the operator and the mission goal.
+4. **`DroneRequirements.sysml`**: stakeholder requirements (`SR-`) and system requirements (`SYS-`, `CON-`). Compare each constraint to the attribute it checks. Derivations show how a stakeholder requirement flows down to a system requirement.
+5. **`DroneTraceability.sysml`**: `satisfy` links from elements to requirements.
+6. **`DroneVerification.sysml`**: verification cases. Each binds a `subject` to the attribute under test.
+
+## Conventions
+
+- **IDs**: `SR-` stakeholder requirement, `SYS-` system requirement, `CON-` constraint. IDs match between the model and the spec.
+- **Units**: suffixes show units, for example `_mAh`, `_Wh`, `_min`, `_mps`, `_ft`, `_km`.
+- **Placeholder values**: the numbers (battery capacity, power draw, speed, wind tolerance) are illustrative, not engineering values. Replace them with real data for a real project.
+- **Source of truth**: the `.sysml` files. The diagrams are Mermaid files that must be updated by hand when the model changes.

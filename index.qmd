@@ -1,0 +1,23 @@
+---
+title: "Surveillance Drone: An MBSE Tutorial"
+---
+
+This is a small, end-to-end model-based systems engineering (MBSE) example. It follows one system, a surveillance drone with a handheld controller, from stakeholder needs to verification.
+
+The model is written in SysML v2 and lives in the `model/` folder. Diagrams are Mermaid files in `diagrams/`. This site explains the model and links the two together.
+
+## The MBSE method in this project
+
+| Step | Question | Where it lives |
+|---|---|---|
+| 1. Needs | What do stakeholders need? | `model/DroneRequirements.sysml` (stakeholder requirements) |
+| 2. Structure | What is the system made of? | `model/DroneLibrary.sysml` (definitions), `model/DroneArchitecture.sysml` (instances) |
+| 3. Behavior | What does it do, and in what states? | `model/DroneLibrary.sysml` (actions, `FlightMode` state machine), `model/DroneUseCases.sysml` |
+| 4. Requirements | What must the system achieve, measurably? | `model/DroneRequirements.sysml` (system requirements, derivations) |
+| 5. Allocation | Which part performs each function? | `model/DroneArchitecture.sysml` (`allocate`) |
+| 6. Traceability | Which part satisfies which requirement? | `model/DroneTraceability.sysml` (`satisfy`) |
+| 7. Verification | How do we prove each requirement? | `model/DroneVerification.sysml` (`verify`, test subjects) |
+
+The key idea: every requirement is a **constraint on a subject attribute** (for example `drone.flightTime_min >= 30`). Every requirement also needs a satisfying element and a verification case. If one of those links is missing, the model has a gap you can find.
+
+Start with the [learning path](docs/01-learning-path.qmd).

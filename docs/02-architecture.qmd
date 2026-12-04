@@ -1,0 +1,15 @@
+---
+title: "Architecture"
+---
+
+The system has two parts: a `SurveillanceDroneSystem` that contains a `drone` and a handheld `controller`. The drone contains its subsystems. The lines show the data that flows between them.
+
+```{mermaid}
+%%| label: fig-structure
+%%| fig-cap: "Structure of the surveillance drone system, from DroneLibrary.sysml"
+{{< include ../diagrams/DroneLibraryStructure.mmd >}}
+```
+
+Solid diamonds show containment. Dashed arrows show data flows. The handheld controller connects to the drone's telemetry radio over the radio link.
+
+The functions (sensing, state estimation, flight control, battery management, and telemetry) are defined as actions in `model/DroneLibrary.sysml`. `model/DroneArchitecture.sysml` allocates each one to a physical part.

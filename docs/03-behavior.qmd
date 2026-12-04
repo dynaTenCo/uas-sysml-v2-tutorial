@@ -1,0 +1,19 @@
+---
+title: "Behavior"
+---
+
+This instance shows one `drone : Drone` with its parts and their current values. It also shows the `FlightMode` state machine that controls the drone.
+
+```{mermaid}
+%%| label: fig-instance
+%%| fig-cap: "One drone instance: its parts and its flight-mode behavior, from DroneLibrary.sysml"
+{{< include ../diagrams/DroneInstance.mmd >}}
+```
+
+The state machine starts in `Ground`. It moves through takeoff, hover, navigation, and landing. Three conditions force a change of mode:
+
+- **Battery**: at 15% the drone returns home. At 10% it lands immediately.
+- **Control link**: if the link is lost, the drone returns home after the 5 s timeout (`SYS-010`).
+- **Emergency**: an emergency or takeoff failure moves the drone to `EmergencyFailsafe`, then to landing.
+
+The flight-mode substates, such as `Idle` and `Disarming`, are in the model but are left out of the diagram for readability.

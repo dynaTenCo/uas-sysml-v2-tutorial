@@ -1,0 +1,16 @@
+# Quarto build output
+_site/
+.quarto/
+*_files/
+
+# Local secrets (for example, the SysIDE license key)
+.env
+*.key
+
+# Editor and OS files
+.vscode/
+Thumbs.db
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb

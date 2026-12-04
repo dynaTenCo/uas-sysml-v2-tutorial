@@ -1,0 +1,22 @@
+---
+title: "Exercises and checking the model"
+---
+
+## Exercises
+
+1. **Trace a requirement.** Pick `SYS-001` (battery capacity). Find its constraint in `model/DroneRequirements.sysml`, the attribute it checks in `model/DroneLibrary.sysml`, its satisfy link in `model/DroneTraceability.sysml`, and its verification case in `model/DroneVerification.sysml`.
+2. **Break a link.** Change `flightTime_min` to a value below 30. Confirm the requirement is violated. Then restore it.
+3. **Find the gap.** Add a hazard that has no requirement yet. Write a requirement for it, then add a satisfy link and a verification case. Use the lost-link hazard (`SYS-010`) as a model.
+4. **Add a part.** Add a new sensor to `SensorSuite`, allocate a function to it, and update the instance diagram in `diagrams/DroneInstance.mmd`.
+5. **Trace an item flow.** Pick `telemetryDownlink` in `model/DroneArchitecture.sysml`. Find the ports it connects and the matching `connect` in `model/DroneLibrary.sysml`. Explain why the item type is `FlightTelemetry`.
+
+## Checking the model in VS Code
+
+1. Open each `.sysml` file. SysIDE reports syntax and type errors in the **Problems** panel.
+2. Fix errors in the order they appear. Errors early in a file often cause errors later.
+3. For the Mermaid files, install the Mermaid extension to preview the diagrams.
+
+## Known limitations
+
+- Requirement thresholds for `SYS-007` (1 Hz) and `SYS-009` (1.5×) are chosen for the tutorial. They are not agreed with a real systems or structures team.
+- The diagrams are maintained by hand and can drift from the model.

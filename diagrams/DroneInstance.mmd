@@ -1,0 +1,62 @@
+flowchart LR
+    classDef partClass fill:#1a1a2e,stroke:#00adb5,stroke-width:2px,color:#eeeeee;
+    classDef stateClass fill:#2d142c,stroke:#ff4b5c,stroke-width:2px,color:#eeeeee;
+    classDef startClass fill:#222,stroke:#888,color:#eeeeee;
+
+    subgraph DroneInstance ["drone : Drone (instance)"]
+        direction LR
+
+        subgraph Parts ["Parts and values"]
+            direction TB
+            battery["battery : BatterySystem<br/>5000 mAh at 3.7 V (18.5 Wh)<br/>Warn 20%, RTH 15%, land 10%<br/>0.12 kg"]:::partClass
+            motors["motors : PropulsionSystem<br/>4 motors, 850 g thrust each<br/>0.30 kg"]:::partClass
+            sensors["sensors : SensorSuite<br/>Range 7 m, FOV 120 deg<br/>0.08 kg"]:::partClass
+            airframe["airframe : Airframe<br/>IP43, 1.5x structural load<br/>0.40 kg"]:::partClass
+            navigation["navigation : NavigationModule<br/>Position 1.2 m, altitude 0.4 m<br/>Heading 1.5 deg, 0.05 kg"]:::partClass
+            telemetry["telemetry : TelemetryModule<br/>10 Hz telemetry rate<br/>0.03 kg"]:::partClass
+            controller["controller : FlightController<br/>Link loss timeout 5 s<br/>0.05 kg"]:::partClass
+
+            navigation -->|nav data| controller
+            sensors -->|sensor data| controller
+            battery -->|battery status| controller
+            controller -->|motor commands| motors
+            controller -->|telemetry| telemetry
+        end
+
+        subgraph FlightMode ["flightMode : FlightMode (behavior)"]
+            direction TB
+            Start(( )):::startClass --> Ground
+            Ground["Ground"]:::stateClass
+            TakingOff["TakingOff"]:::stateClass
+            Hovering["Hovering"]:::stateClass
+            Moving["Moving"]:::stateClass
+            ReturningHome["ReturningHome"]:::stateClass
+            Landing["Landing"]:::stateClass
+            EmergencyFailsafe["EmergencyFailsafe"]:::stateClass
+
+            Ground -->|TakeoffCommand| TakingOff
+            TakingOff -->|AltReachedSignal| Hovering
+            Hovering -->|NavigateCommand| Moving
+            Moving -->|HoldCommand| Hovering
+            Moving -->|ObstacleAvoidanceSignal| Hovering
+            Hovering -->|LandCommand| Landing
+            Landing -->|TouchdownSignal| Ground
+            Hovering -->|ReturnHomeCommand| ReturningHome
+            Moving -->|ReturnHomeCommand| ReturningHome
+            Hovering -->|LinkLostSignal| ReturningHome
+            Moving -->|LinkLostSignal| ReturningHome
+            ReturningHome -->|LandCommand| Landing
+            Hovering -->|BatteryCriticalSignal| Landing
+            Moving -->|BatteryCriticalSignal| Landing
+            ReturningHome -->|BatteryCriticalSignal| Landing
+            TakingOff -->|TakeoffFailure| EmergencyFailsafe
+            TakingOff -->|EmergencySignal| EmergencyFailsafe
+            Hovering -->|EmergencySignal| EmergencyFailsafe
+            Moving -->|EmergencySignal| EmergencyFailsafe
+            EmergencyFailsafe --> Landing
+        end
+
+        controller -.->|runs| FlightMode
+    end
+
+    telemetry -.->|radio link| Ground_Station(["Handheld controller"])
